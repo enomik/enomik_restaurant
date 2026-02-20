@@ -1,0 +1,29 @@
+﻿name: Lunch Recommendation Bot
+
+on:
+  schedule:
+    - cron: '15 02 * * 1-5' # KST 11:15, Mon-Fri
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.9'
+      - name: Install dependencies
+        run: |
+          pip install requests
+      - name: Run script
+        env:
+          DOORAY_WEBHOOK_URL: ${{ secrets.DOORAY_WEBHOOK_URL }}
+          RESTAURANTS_CSV_URL: ${{ secrets.RESTAURANTS_CSV_URL }}
+          BLACKLIST_CSV_URL: ${{ secrets.BLACKLIST_CSV_URL }}
+          HISTORY_CSV_URL: ${{ secrets.HISTORY_CSV_URL }}
+          HISTORY_APPEND_URL: ${{ secrets.HISTORY_APPEND_URL }}
+          BOT_TIMEZONE: Asia/Seoul
+          LOOKBACK_DAYS: 5
+        run: python main.py
