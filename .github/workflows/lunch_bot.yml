@@ -1,4 +1,4 @@
-﻿name: Lunch Recommendation Bot
+name: Lunch Recommendation Bot
 
 on:
   schedule:
@@ -16,14 +16,14 @@ jobs:
           python-version: '3.9'
       - name: Install dependencies
         run: |
-          pip install requests
+          pip install requests selenium webdriver-manager
       - name: Run script
         env:
           DOORAY_WEBHOOK_URL: ${{ secrets.DOORAY_WEBHOOK_URL }}
-          RESTAURANTS_CSV_URL: ${{ secrets.RESTAURANTS_CSV_URL }}
           BLACKLIST_CSV_URL: ${{ secrets.BLACKLIST_CSV_URL }}
           HISTORY_CSV_URL: ${{ secrets.HISTORY_CSV_URL }}
           HISTORY_APPEND_URL: ${{ secrets.HISTORY_APPEND_URL }}
+          VOTE_CALLBACK_URL: ${{ secrets.VOTE_CALLBACK_URL }}
           BOT_TIMEZONE: Asia/Seoul
           LOOKBACK_DAYS: 5
         run: python main.py
